@@ -22,7 +22,7 @@ while (!salir)
             Console.WriteLine("Opción 2: pendiente de implementar.");
             break;
         case "3":
-            Console.WriteLine("Opción 3: pendiente de implementar.");
+            MarcarComoHecha(tareas);
             break;
         case "4":
             Console.WriteLine("Opción 4: pendiente de implementar.");
