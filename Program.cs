@@ -16,7 +16,7 @@ while (!salir)
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("Opción 1: pendiente de implementar.");
+            AgregarTarea(tareas);
             break;
         case "2":
             Console.WriteLine("Opción 2: pendiente de implementar.");
