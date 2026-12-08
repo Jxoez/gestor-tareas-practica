@@ -37,6 +37,20 @@ while (!salir)
     }
 }
 
+static void MarcarComoHecha(List<Tarea> tareas)
+{
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    for (int i = 0; i < ordenadas.Count; i++)
+    {
+        Console.WriteLine($"{i + 1}. {ordenadas[i].Nombre}");
+    }
+
+    Console.Write("Número de tarea a marcar como hecha: ");
+    int.TryParse(Console.ReadLine(), out int indice);
+    ordenadas[indice - 1].Completada = true;
+    Console.WriteLine("Tarea marcada como completada.");
+}
+
 class Tarea
 {
     public string Nombre { get; set; } = string.Empty;
