@@ -37,6 +37,15 @@ while (!salir)
     }
 }
 
+static void ListarTareas(List<Tarea> tareas)
+{
+    Console.WriteLine("\n--- Lista de Tareas ---");
+    foreach (var t in tareas.OrderBy(t => t.Prioridad))
+    {
+        Console.WriteLine($"[Prioridad {t.Prioridad}] {t.Nombre}");
+    }
+}
+
 class Tarea
 {
     public string Nombre { get; set; } = string.Empty;
