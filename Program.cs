@@ -40,13 +40,22 @@ while (!salir)
 static void AgregarTarea(List<Tarea> tareas)
 {
     Console.Write("Nombre de la tarea: ");
-    string nombre = Console.ReadLine() ?? string.Empty;
+    string nombre = (Console.ReadLine() ?? string.Empty).Trim();
+    if (string.IsNullOrEmpty(nombre))
+    {
+        Console.WriteLine("El nombre de la tarea no puede estar vacío.");
+        return;
+    }
 
-    Console.Write("Prioridad (1 a 3): ");
-    int.TryParse(Console.ReadLine(), out int prioridad);
+    Console.Write("Prioridad (1 = Alta, 2 = Media, 3 = Baja): ");
+    if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad inválida. Debe ingresar un número entre 1 y 3.");
+        return;
+    }
 
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad, Completada = false });
-    Console.WriteLine("Tarea agregada.");
+    Console.WriteLine($"Tarea '{nombre}' con prioridad {prioridad} agregada correctamente.");
 }
 
 class Tarea
