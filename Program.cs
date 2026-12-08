@@ -39,16 +39,29 @@ while (!salir)
 
 static void EliminarTarea(List<Tarea> tareas)
 {
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas para eliminar.");
+        return;
+    }
+
     var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
     for (int i = 0; i < ordenadas.Count; i++)
     {
-        Console.WriteLine($"{i + 1}. {ordenadas[i].Nombre}");
+        string estado = ordenadas[i].Completada ? "[Hecha]" : "[Pendiente]";
+        Console.WriteLine($"{i + 1}. {estado} {ordenadas[i].Nombre}");
     }
 
     Console.Write("Número de tarea a eliminar: ");
-    int.TryParse(Console.ReadLine(), out int indice);
-    tareas.Remove(ordenadas[indice - 1]);
-    Console.WriteLine("Tarea eliminada.");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.WriteLine("Número de tarea inválido.");
+        return;
+    }
+
+    Tarea tareaAEliminar = ordenadas[numero - 1];
+    tareas.Remove(tareaAEliminar);
+    Console.WriteLine($"Tarea '{tareaAEliminar.Nombre}' eliminada.");
 }
 
 class Tarea
