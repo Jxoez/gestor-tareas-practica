@@ -37,6 +37,18 @@ while (!salir)
     }
 }
 
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    string nombre = Console.ReadLine() ?? string.Empty;
+
+    Console.Write("Prioridad (1 a 3): ");
+    int.TryParse(Console.ReadLine(), out int prioridad);
+
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad, Completada = false });
+    Console.WriteLine("Tarea agregada.");
+}
+
 class Tarea
 {
     public string Nombre { get; set; } = string.Empty;
